@@ -30,7 +30,7 @@ public class informe_model {
     @Column(name = "resumen_desempeno", nullable = false, columnDefinition = "TEXT")
     private String resumenDesempeno;
 
-    @Column(name = "promedio_general", precision = 4, scale = 2)
+    @Column(name = "promedio_general", precision = 5, scale = 2)
     private BigDecimal promedioGeneral;
 
     @Column(name = "porcentaje_aprobacion", precision = 5, scale = 2)

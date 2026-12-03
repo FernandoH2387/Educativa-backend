@@ -23,7 +23,7 @@ public class informe_controller {
 
     // Docente: Generar informe pedagógico
     @PostMapping
-    @PreAuthorize("hasRole('Profesor')")
+    @PreAuthorize("hasAnyAuthority('ROLE_PROFESOR', 'ROLE_Profesor', 'ROLE_profesor', 'PROFESOR', 'Profesor', 'profesor')")
     public ResponseEntity<informe_model> generarInforme(@RequestBody Map<String, Object> body) {
         informe_model informe = informeService.generarInforme(
                 Integer.valueOf(body.get("idProfesor").toString()),
@@ -37,21 +37,21 @@ public class informe_controller {
 
     // Docente: Consultar informes
     @GetMapping("/profesor/{idProfesor}")
-    @PreAuthorize("hasRole('Profesor')")
+    @PreAuthorize("hasAnyAuthority('ROLE_PROFESOR', 'ROLE_Profesor', 'ROLE_profesor', 'PROFESOR', 'Profesor', 'profesor')")
     public ResponseEntity<List<informe_model>> consultarInformes(@PathVariable Integer idProfesor) {
         return ResponseEntity.ok(informeService.listarPorProfesor(idProfesor));
     }
 
     // Docente: Validar informe pedagógico
     @PutMapping("/{idInforme}/validar")
-    @PreAuthorize("hasRole('Profesor')")
+    @PreAuthorize("hasAnyAuthority('ROLE_PROFESOR', 'ROLE_Profesor', 'ROLE_profesor', 'PROFESOR', 'Profesor', 'profesor')")
     public ResponseEntity<informe_model> validarInforme(@PathVariable Integer idInforme) {
         return ResponseEntity.ok(informeService.validarInforme(idInforme));
     }
 
     // Docente: Descargar informe en PDF
     @GetMapping("/{idInforme}/descargar")
-    @PreAuthorize("hasRole('Profesor')")
+    @PreAuthorize("hasAnyAuthority('ROLE_PROFESOR', 'ROLE_Profesor', 'ROLE_profesor', 'PROFESOR', 'Profesor', 'profesor')")
     public ResponseEntity<byte[]> descargarInformePdf(@PathVariable Integer idInforme) {
         byte[] pdfBytes = informeService.generarPdfInforme(idInforme);
 

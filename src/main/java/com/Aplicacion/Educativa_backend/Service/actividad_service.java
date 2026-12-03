@@ -56,19 +56,22 @@ public class actividad_service {
         return actividadRepo.save(act);
     }
 
-    // Estudiante: realizarActividades (valida que no supere intentos_maximos)
+    // Estudiante: realizarActividades (valida que no supere intentos_maximos para cualquier alumno)
     public intento_model registrarIntentoAlumno(Integer idActividad, Integer idAlumno,
                                                 String respuesta, String archivoUrl, BigDecimal puntajeObtenido) {
         actividad_model act = actividadRepo.findById(idActividad)
                 .orElseThrow(() -> new RuntimeException("Actividad no encontrada"));
+
         alumno_model alum = alumnoRepo.findById(idAlumno)
-                .orElseThrow(() -> new RuntimeException("Alumno no encontrado"));
+                .or(() -> alumnoRepo.findByUsuarioIdUsuario(idAlumno))
+                .orElseThrow(() -> new RuntimeException("Alumno no encontrado para id/usuario: " + idAlumno));
 
         if (act.getEstado() == actividad_model.EstadoActividad.Cerrada) {
             throw new RuntimeException("La actividad está cerrada");
         }
 
-        int intentosRealizados = intentoRepo.countByActividadIdActividadAndAlumnoIdAlumno(idActividad, idAlumno);
+        Integer idAlumnoReal = alum.getIdAlumno();
+        int intentosRealizados = intentoRepo.countByActividadIdActividadAndAlumnoIdAlumno(idActividad, idAlumnoReal);
         if (intentosRealizados >= act.getIntentosMaximos()) {
             throw new RuntimeException("Has alcanzado el límite máximo de intentos (" + act.getIntentosMaximos() + ")");
         }
