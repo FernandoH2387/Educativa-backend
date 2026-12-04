@@ -93,4 +93,11 @@ public class actividad_service {
     public List<actividad_model> listarPorContenido(Integer idContenido) {
         return actividadRepo.findByContenidoIdContenido(idContenido);
     }
+
+    public List<intento_model> listarIntentosPorAlumno(Integer idAlumno) {
+        alumno_model alum = alumnoRepo.findById(idAlumno)
+                .or(() -> alumnoRepo.findByUsuarioIdUsuario(idAlumno))
+                .orElseThrow(() -> new RuntimeException("Alumno no encontrado para id/usuario: " + idAlumno));
+        return intentoRepo.findByAlumno_IdAlumno(alum.getIdAlumno());
+    }
 }

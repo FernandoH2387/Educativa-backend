@@ -7,12 +7,11 @@ import java.util.List;
 
 @Repository
 public interface intento_repository extends JpaRepository<intento_model, Integer> {
-    // Contar cuántos intentos lleva un alumno en una actividad específica
     int countByActividadIdActividadAndAlumnoIdAlumno(Integer idActividad, Integer idAlumno);
 
-    // Historial de intentos de un alumno en una actividad
     List<intento_model> findByActividadIdActividadAndAlumnoIdAlumno(Integer idActividad, Integer idAlumno);
 
-    // Todos los intentos de una asignatura (útil para generar el Informe Pedagógico)
     List<intento_model> findByActividadContenidoAsignaturaIdAsignatura(Integer idAsignatura);
+
+    List<intento_model> findByAlumno_IdAlumno(Integer idAlumno);
 }
