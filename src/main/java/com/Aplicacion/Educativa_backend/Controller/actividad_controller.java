@@ -84,4 +84,11 @@ public class actividad_controller {
     public ResponseEntity<List<actividad_model>> listarPorContenido(@PathVariable Integer idContenido) {
         return ResponseEntity.ok(actividadService.listarPorContenido(idContenido));
     }
+
+    // Listar intentos de un alumno (incluye puntajeObtenido y estado)
+    @GetMapping("/intentos/alumno/{idAlumno}")
+    @PreAuthorize("hasAnyRole('Alumno', 'Profesor', 'UTP')")
+    public ResponseEntity<List<intento_model>> listarIntentosPorAlumno(@PathVariable Integer idAlumno) {
+        return ResponseEntity.ok(actividadService.listarIntentosPorAlumno(idAlumno));
+    }
 }
